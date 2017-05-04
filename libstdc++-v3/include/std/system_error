@@ -63,9 +63,11 @@ _GLIBCXX_BEGIN_NAMESPACE_VERSION
   template<typename _Tp>
     struct is_error_condition_enum : public false_type { };
 
+#ifndef UNDER_CE
   template<>
     struct is_error_condition_enum<errc>
     : public true_type { };
+#endif /* !UNDER_CE */
 
 #if __cplusplus > 201402L
   template <typename _Tp>
@@ -161,7 +163,9 @@ _GLIBCXX_BEGIN_NAMESPACE_VERSION
 
   } // end inline namespace
 
+#ifndef UNDER_CE
   error_code make_error_code(errc) noexcept;
+#endif /* !UNDER_CE */
 
   /** Class error_code
    *
@@ -231,6 +235,7 @@ _GLIBCXX_BEGIN_NAMESPACE_VERSION
     const error_category* 	_M_cat;
   };
 
+#ifndef UNDER_CE
   // 19.4.2.6 non-member functions
 
   /// @relates error_code @{
@@ -238,6 +243,9 @@ _GLIBCXX_BEGIN_NAMESPACE_VERSION
   inline error_code
   make_error_code(errc __e) noexcept
   { return error_code(static_cast<int>(__e), generic_category()); }
+#else /* !UNDER_CE */
+  /// @relates error_code @{
+#endif /* UNDER_CE */
 
 #if __cpp_lib_three_way_comparison
   inline strong_ordering
@@ -264,7 +272,9 @@ _GLIBCXX_BEGIN_NAMESPACE_VERSION
 
   // @}
 
+#ifndef UNDER_CE
   error_condition make_error_condition(errc) noexcept;
+#endif /* !UNDER_CE */
 
   /** Class error_condition
    *
@@ -327,6 +337,7 @@ _GLIBCXX_BEGIN_NAMESPACE_VERSION
     const error_category* 	_M_cat;
   };
 
+#ifndef UNDER_CE
   // 19.4.3.6 non-member functions
 
   /// Create an `error_condition` representing a standard `errc` condition.
@@ -334,6 +345,7 @@ _GLIBCXX_BEGIN_NAMESPACE_VERSION
   inline error_condition
   make_error_condition(errc __e) noexcept
   { return error_condition(static_cast<int>(__e), generic_category()); }
+#endif /* !UNDER_CE */
 
   // 19.4.4 Comparison operators
 
