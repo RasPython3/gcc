@@ -39,7 +39,9 @@
 # endif
 #endif
 
+#ifndef UNDER_CE
 #include <cerrno>
+#endif
 #include <cstdio>
 #include <cctype> // For std::isdigit.
 
@@ -346,7 +348,11 @@ namespace std _GLIBCXX_VISIBILITY(default)
 	    n -= e;
 	    p = static_cast<char*>(p) + e;
 	  }
-	else if (e != -1 || errno != EINTR)
+	else if (e != -1
+#ifndef UNDER_CE
+		 || errno != EINTR
+#endif
+		 )
 	  __throw_runtime_error(__N("random_device could not be read"));
       }
     while (n > 0);

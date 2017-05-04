@@ -50,7 +50,9 @@
 #endif
 
 #ifdef _GLIBCXX_USE_NANOSLEEP
-# include <cerrno>  // errno, EINTR
+# ifndef UNDER_CE
+#   include <cerrno>  // errno, EINTR
+# endif /* !UNDER_CE */
 # include <time.h>  // nanosleep
 #endif
 
